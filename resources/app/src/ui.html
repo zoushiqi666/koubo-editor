@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>口播剪辑台</title>
+<link rel="icon" href="/src/icon.ico">
+<link rel="stylesheet" href="/src/ui.css">
+<link rel="stylesheet" href="/src/cover.css">
+</head>
+<body>
+<header id="top">
+  <div class="g" id="gHome"><img src="/src/icon.png" width="20" height="20" alt=""><b>口播剪辑台</b><span class="ver" id="ver"></span></div>
+  <div class="g hide" id="gEdit"><button class="ghost ic" id="bHome" data-tip="回到首页"></button><button class="ghost nm" id="nm" data-tip="点一下改名"></button><span class="st" id="st"></span><button class="ghost ic" id="bUndo" data-tip="撤销　Ctrl+Z"></button><button class="ghost ic" id="bRedo" data-tip="重做　Ctrl+Y"></button></div>
+  <span class="grow"></span>
+  <div class="g hide" id="gOut"><button id="bTpl" data-h="recut"></button><button id="bIn" data-h="fromdraft"></button><button id="bDraft" data-h="todraft"></button><button id="bCover" data-h="cover"></button><button class="pri" id="bOut" data-h="export"></button></div>
+  <div class="g" id="gApp"><button class="ghost ic" id="bTheme"></button><button class="ghost ic" id="bSet" data-tip="设置"></button><button class="ghost ic" id="bHelp" data-tip="使用帮助　F1"></button></div>
+</header>
+<main id="home"></main>
+<div id="edit" class="hide">
+  <section id="left">
+    <div class="bar"><label class="find"><input id="find" placeholder="搜索句子" aria-label="搜索句子"></label><i class="q" data-h="list"></i></div>
+    <div id="steps" data-h="steps"></div>
+    <div class="chips" id="flt"></div>
+    <div class="markbar hide" id="markbar"><button class="pri" id="bReview" data-h="review"></button><button id="bMarkDel" data-h="markdel">全删</button><button class="ghost" id="bMarkOk" data-h="markok">全留</button></div>
+    <div class="markbar hide" id="wordbar"><span>还没有文字</span><button class="pri" id="bWords" data-h="srtfrom"></button></div>
+    <div class="markbar hide" id="outbar"><span>都看完了，可以导出了</span><button id="bLook" data-tip="换成片样式、配色、配乐">挑样式</button><button class="pri" id="bOut2">导出视频</button></div>
+    <div id="list"></div>
+    <div class="cnt" id="cnt"></div>
+  </section>
+  <div class="grip v" data-grip="lw"></div>
+  <section id="mid">
+    <div id="view"><div id="stage"></div></div>
+    <div id="rv" class="hide"></div>
+    <div id="ctl"><label class="ck" data-h="bgmcheck"><input type="checkbox" id="cBgm" checked>配乐音效</label><span class="grow"></span><button class="ghost ic" id="bPrev" data-tip="上一句"></button><button class="pri round" id="bPlay" data-tip="播放或暂停　空格"></button><button class="ghost ic" id="bNext" data-tip="下一句"></button><span class="tm" id="tm"></span><span class="grow"></span><button id="bTry" data-h="try"></button></div>
+  </section>
+  <div class="grip v" data-grip="rw"></div>
+  <section id="right"><div class="tabs"><button data-t="sel" class="on">选中</button><button data-t="pack">编排</button><button data-t="head">片头片尾</button><button data-t="look">画面</button></div><div id="insp"></div></section>
+  <div class="grip hz" data-grip="th"></div>
+  <section id="tl"><div id="tlb"></div><canvas id="cv"></canvas></section>
+</div>
+<div id="drop" class="hide"></div>
+<aside id="help" class="hide" aria-label="使用帮助"></aside>
+<div id="tray"></div>
+<div id="mask" class="hide"></div>
+<div id="guide" class="hide"></div>
+<div id="tipbox" role="tooltip"></div>
+<div id="fix" class="hide"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/ui.js"></script>
+</body>
+</html>

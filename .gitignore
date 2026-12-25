@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+runtime/
+/项目/
+/resources/app/test/
+local-env.json

@@ -1,0 +1,50 @@
+{
+  "desc": "真人出镜，横屏铺满。只剪停顿和口误，留住说话的语气，字卡浮出几秒就走，文字少。",
+  "type": { "icon": "video", "order": 6, "tag": "真人出镜，画面铺满" },
+  "cut": { "pre": 0.08, "post": 0.14, "bridge": 0.35, "silence_db": -32, "silence_min": 0.5, "silence_keep": 0.26 },
+  "clean": {
+    "head": ["啊", "呃", "嗯", "额"],
+    "tail": ["对吧", "是吧"],
+    "fillers": ["啊", "呃", "嗯", "额", "哦", "诶", "哎", "唉", "呢", "吧", "嘛", "哈", "对", "对吧", "是吧", "是的", "好", "好的", "ok", "okay", "行", "来", "然后", "然后呢", "就是", "就是说", "这个", "那个", "这个的话", "那么", "那", "所以", "所以说", "其实", "的话", "我们", "大家", "这样", "这样子", "可以", "是不是", "对不对", "也", "还有"],
+    "fillerOnly": true,
+    "repeat": true,
+    "repeatSim": 0.8,
+    "drop": ["重新来", "再来一遍", "刚才没录上", "开始录了吗", "录上了吗"],
+    "maybe": ["等一下", "说错了", "不对", "忘词了", "我想想", "怎么说呢", "不好意思", "扯远了"],
+    "score": true,
+    "scoreMark": 2,
+    "scoreDelete": 4.5,
+    "replace": [["electron", "Electron"], ["workbody", "WorkBuddy"], ["WorkBody", "WorkBuddy"], ["python", "Python"]]
+  },
+  "pack": {
+    "chapters": { "on": true, "every": 150, "cues": ["接下来", "后来", "然后我就", "第一", "第二", "第三", "首先", "最后", "再说说", "说到", "还有一件事", "今天"] },
+    "cards": { "on": true, "gap": 28, "minCount": 5, "dict": [
+        { "k": "第一次", "icon": "spark", "title": "第一次", "sub": "" },
+        { "k": "早上", "icon": "spark", "title": "早上", "sub": "" },
+        { "k": "晚上", "icon": "spark", "title": "晚上", "sub": "" },
+        { "k": "朋友", "icon": "users", "title": "朋友", "sub": "" },
+        { "k": "工作", "icon": "brief", "title": "工作", "sub": "" },
+        { "k": "辞职", "icon": "brief", "title": "辞职", "sub": "" },
+        { "k": "创业", "icon": "rocket", "title": "创业", "sub": "" },
+        { "k": "学习", "icon": "book", "title": "学习", "sub": "" },
+        { "k": "读书", "icon": "book", "title": "读书", "sub": "" },
+        { "k": "旅行", "icon": "route", "title": "旅行", "sub": "" },
+        { "k": "咖啡", "icon": "store", "title": "咖啡", "sub": "" },
+        { "k": "房租", "icon": "coin", "title": "房租", "sub": "" },
+        { "k": "工资", "icon": "coin", "title": "工资", "sub": "" },
+        { "k": "存钱", "icon": "coin", "title": "存钱", "sub": "" },
+        { "k": "焦虑", "icon": "brain", "title": "焦虑", "sub": "" },
+        { "k": "习惯", "icon": "check", "title": "习惯", "sub": "" },
+        { "k": "变化", "icon": "route", "title": "变化", "sub": "" },
+        { "k": "建议", "icon": "chat", "title": "我的建议", "sub": "" }
+      ] },
+    "pops": { "on": true, "every": 160, "cues": ["不是", "其实", "才是", "最重要", "突然", "发现", "终于", "不用", "别", "真正", "希望", "谢谢"] },
+    "bubbles": { "on": false, "gap": 60, "dict": [] },
+    "acts": false,
+    "zooms": { "on": false, "full": 0 },
+    "face": true,
+    "hook": { "on": true }
+  },
+  "cfg": { "kicker": "", "tags": [], "org": "", "tag": "", "hookLead": "", "outro": { "title": "今天聊了这些", "task": "", "end": "点赞 · 关注 · 下次见" }, "ip": "none", "theme": null, "music": "calm" },
+  "style": { "layout": "full", "captionSize": 50, "captionDy": 0, "side": true, "intro": true, "outro": true, "sfx": true }
+}

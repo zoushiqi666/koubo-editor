@@ -1,0 +1,30 @@
+{
+  "desc": "画面和声音一刀不剪，只在底部配上字幕。没有片头片尾、小人、配乐和音效。",
+  "type": { "icon": "cc", "order": 5, "tag": "不剪内容，只配字幕" },
+  "cut": { "pre": 3600, "post": 3600, "bridge": 7200, "silence_db": -32, "silence_min": 0.4, "silence_keep": 0.22, "silence_off": true },
+  "clean": {
+    "head": [],
+    "tail": [],
+    "fillers": [],
+    "fillerOnly": false,
+    "repeat": false,
+    "repeatSim": 0.8,
+    "drop": [],
+    "maybe": [],
+    "score": false,
+    "scoreMark": 1.5,
+    "scoreDelete": 4,
+    "replace": [["electron", "Electron"], ["workbody", "WorkBuddy"], ["WorkBody", "WorkBuddy"], ["python", "Python"]]
+  },
+  "pack": {
+    "chapters": { "on": false, "every": 85, "cues": [] },
+    "cards": { "on": false, "gap": 15, "minCount": 3, "dict": [] },
+    "pops": { "on": false, "every": 150, "cues": [] },
+    "bubbles": { "on": false, "gap": 35, "dict": [] },
+    "acts": false,
+    "zooms": { "on": false, "full": 0 },
+    "hook": { "on": false }
+  },
+  "cfg": { "kicker": "", "tags": [], "org": "", "tag": "", "hookLead": "", "outro": { "title": "", "task": "", "end": "" }, "ip": "none", "theme": null, "music": null },
+  "style": { "layout": "full", "captionSize": 46, "captionDy": 0, "side": false, "intro": false, "outro": false, "sfx": false }
+}
