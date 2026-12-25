@@ -1,6 +1,6 @@
 // 用自己的图片当小人。who = { shape: 'cut' 抠好的 | 'round' 圆形头像, poses: { main: { f 文件名, w, h }, talk: { f, w, h, dx?, dy? }, … } }
 // dx、dy：和主图是同一张画布画出来的，记它比主图偏多少，换图时身体不会跳
-// 画布和猫耳帽男孩一样是 400×460，动作在 rig-pic.js；封面用 still 摆一个姿势
+// 画布和内置的帽帽一样是 400×460，动作在 rig-pic.js；封面用 still 摆一个姿势
 export const SLOTS = { main: '主图', talk: '张嘴', point: '指画面', surprise: '惊讶', think: '思考', happy: '开心' };
 const PIC = { point: 'point', surprise: 'surprise', think: 'think', happy: 'happy', wave: 'happy' }; // 哪个动作换哪张图，没放就用主图
 /** 这张图放在画布哪里：抠好的脚踩底边，圆形头像铺满圆 */

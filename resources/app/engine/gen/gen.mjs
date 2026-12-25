@@ -35,7 +35,8 @@ const H = cfg.hook || {};
 const hook = (S0.intro !== false && H.from && H.to) ? caps.filter((c) => c.i >= H.from && c.i <= H.to) : [];
 const HOOK_LEAD = 0.5;
 const hookSrc = hook.length ? hook[0].start - 0.12 : 0;
-const hookDur = hook.length ? r3(hook[hook.length - 1].end - hookSrc + 0.35) : 0;
+const hookNext = hook.length ? caps[caps.indexOf(hook[hook.length - 1]) + 1] : null; // 结尾留 0.35 秒，但别带进下一句的第一个字
+const hookDur = hook.length ? r3(Math.min(hook[hook.length - 1].end + 0.35, hookNext ? hookNext.start : Infinity) - hookSrc) : 0;
 const TITLE_DUR = 3.6;
 const INTRO = S0.intro ? r3(HOOK_LEAD + hookDur + TITLE_DUR) : 0;
 const OUTRO = S0.outro ? 12 : 0;

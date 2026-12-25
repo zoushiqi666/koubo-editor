@@ -28,7 +28,7 @@ const thumb = (w) => { const m = w.poses.main; return `<img alt="" src="${w.url 
 /** “画面”页里的那一排 */
 export function whoPick(cfg, list, { I, esc, q }) {
   const on = cfg.ip === 'none' ? 'none' : list.some((w) => w.id === cfg.who) ? cfg.who : 'cat', me = list.find((w) => w.id === on), b = (k, pic, n, tip) => `<button data-who="${k}" class="${on === k ? 'on' : ''}"${tip ? ` data-tip="${tip}"` : ''}><span>${pic}</span><b>${n}</b></button>`;
-  return `<div class="h">角落小人${q('who')}</div><div class="whos">${b('none', I('x', 20), '不要')}${b('cat', `<svg viewBox="0 0 400 460">${CAT({ main: '#3B6CF6', main2: '#6E95FF', deep: '#1E3FA8', ink: '#1B2440', paper: '#F4F7FF' })}</svg>`, '猫耳帽')}${list.map((w) => b(w.id, thumb(w), esc(w.name), w.gone ? '小人库里已经删了，这个工程留着一份' : '')).join('')}<button data-who="+" data-tip="传一张自己的图片"><span>${I('plus', 20)}</span><b>加自己的</b></button></div>${me && !me.gone ? '<div class="acts"><button data-who="edit">改这个小人、加表情</button></div>' : ''}`;
+  return `<div class="h">角落小人${q('who')}</div><div class="whos">${b('none', I('x', 20), '不要')}${b('cat', `<svg viewBox="0 0 400 460">${CAT({ main: '#3B6CF6', main2: '#6E95FF', deep: '#1E3FA8', ink: '#1B2440', paper: '#F4F7FF' })}</svg>`, '帽帽')}${list.map((w) => b(w.id, thumb(w), esc(w.name), w.gone ? '小人库里已经删了，这个工程留着一份' : '')).join('')}<button data-who="+" data-tip="传一张自己的图片"><span>${I('plus', 20)}</span><b>加自己的</b></button></div>${me && !me.gone ? '<div class="acts"><button data-who="edit">改这个小人、加表情</button></div>' : ''}`;
 }
 
 /** 打开编辑窗口。w 不写就是新加；存好、删掉后调 done(小人 | null) */

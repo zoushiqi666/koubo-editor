@@ -1,6 +1,6 @@
 口播剪辑台用到的第三方内容
 
-口播剪辑台自己的代码用 MIT 许可证，全文见 resources\app\LICENSE。下面列出的第三方内容按各自的许可，不在 MIT 范围内。猫耳帽小人的角色形象（包括代码里画它的图形和预览图里的样子）也不在 MIT 范围内，保留权利。
+口播剪辑台自己的代码用 MIT 许可证，全文见 resources\app\LICENSE。下面列出的第三方内容按各自的许可，不在 MIT 范围内。内置小人“帽帽”的角色形象（包括代码里画它的图形和预览图里的样子）也不在 MIT 范围内，保留权利。
 
 随软件附带：
 · Electron 45.8.2（软件外壳，含 Chromium、Node.js 和 FFmpeg 组件），MIT License，全文见软件文件夹里的 LICENSE 和 LICENSES.chromium.html
@@ -10,7 +10,7 @@
 · Noto Serif SC、霞鹜文楷、站酷快乐体（几套样式里的中文字体），SIL Open Font License 1.1，全文见同一文件夹里的 OFL-NotoSerifSC.txt、OFL-WenKai.txt、OFL-KuaiLe.txt
 · JetBrains Mono（代码编辑器样式里的英文字体），SIL Open Font License 1.1，全文见同一文件夹里的 OFL-JetBrainsMono.txt
 · engine\sfx 文件夹里的 46 个音效，用程序合成，没有用到别人的素材，可以商用
-· music 文件夹里的 10 段配乐，用 facebook/musicgen-small 模型生成。该模型的权重是 CC BY-NC 4.0（非商业）许可，视频要商用时，建议在“画面”面板里换成自己有授权的音乐。
+· music 文件夹里的 10 段配乐，用程序合成（曲子和音色都是代码写的），没有用到别人的素材或音乐模型，可以商用
 
 分享包自带，第一次打开时放到 %LOCALAPPDATA%\口播剪辑台\runtime；缺了才会经你确认后从官方来源（或内容相同的国内镜像）下载。都是官方文件，没有改动：
 · FFmpeg 9.1 essentials（gyan.dev 编译，作为单独的程序调用），GPL v3，许可全文见 ffmpeg 文件夹里的 LICENSE。对应源码：https://github.com/FFmpeg/FFmpeg/commit/74e4393595，编译说明见同一文件夹里的 README.txt 和 https://www.gyan.dev/ffmpeg/builds/

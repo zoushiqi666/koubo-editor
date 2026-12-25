@@ -298,7 +298,7 @@ async function writeEngine(id, p) {
   const T = rj(W(id, 'timing.json')); T.hash = Object.fromEntries(T.comps.map((k) => [k, createHash('md5').update(fs.readFileSync(path.join(d, 'proj/compositions', k + '.html'))).digest('hex')]));
   return { eng, T };
 }
-const bgmKey = (id, T) => JSON.stringify([T.INTRO, T.MAIN, T.TOTAL, T.hookDur, rj(path.join(dirOf(id), 'config.json')).music]);
+const bgmKey = (id, T) => JSON.stringify([T.INTRO, T.MAIN, T.TOTAL, T.hookDur, (rj(path.join(dirOf(id), 'config.json')).music || []).map((f) => [f, fs.statSync(f, { throwIfNoEntry: false })?.size])]); // 带上大小：自带配乐换过、名字没变时，老工程也会重拼
 async function ensureBgm(api, id, T) {
   const cfg = rj(path.join(dirOf(id), 'config.json')), out = path.join(dirOf(id), 'proj/assets/bgm.m4a'), kf = W(id, 'bgm.key'), k = bgmKey(id, T);
   if (!cfg.music) return null;
