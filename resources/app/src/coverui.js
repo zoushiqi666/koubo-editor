@@ -98,8 +98,8 @@ export async function openCover(ctx) {
   function panel() {
     const top = side.scrollTop; let h;
     if (!sel) {
-      const miss = Object.keys(NAME).filter((k) => !item(k) && !(k === 'shot' && V.base === 'person'));
-      h = `<div class="h">底图</div><div class="seg2"><button data-b="shot" class="${c.base === 'person' ? '' : 'on'}">录屏截图 + 小人</button><button data-b="person" class="${c.base === 'person' ? 'on' : ''}">真人照片</button></div>
+      const miss = Object.keys(NAME).filter((k) => !item(k) && !(k === 'shot' && V.base === 'person') && !(k === 'man' && V.base !== 'person' && !who));
+      h = `<div class="h">底图</div><div class="seg2"><button data-b="shot" class="${c.base === 'person' ? '' : 'on'}">录屏截图${who ? ' + 小人' : ''}</button><button data-b="person" class="${c.base === 'person' ? 'on' : ''}">真人照片</button></div>
         ${c.base === 'person' ? photoUi() : shotUi()}
         <div class="h">标题</div>${item('title') ? textBox('title') + cand() : '<p class="tip">标题删掉了，可以在下面加回来</p>'}
         <div class="h">配色${got().c ? '<button data-a="c0">恢复</button>' : ''}</div><div class="r3">${COLORS.map(([k, n]) => C(n, k, V.C[k])).join('')}</div>

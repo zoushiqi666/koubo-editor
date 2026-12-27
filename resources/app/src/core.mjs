@@ -423,6 +423,7 @@ export function setSkin(c, K) {
   const t = (c.touched = structuredClone(touchedOf(c))), old = c.theme; if (old?.auto) c.autoTheme = old; // 从原片取的颜色，换回蓝色课件时还用它
   if (K.id === 'blue' && !t.theme.length) c.theme = c.autoTheme || (old ? { ...K.colors } : null); else { c.theme = { ...K.colors }; for (const k of t.theme) if (old?.[k]) c.theme[k] = old[k]; }
   if (!t.ip) c.ip = K.ip; if (!t.music) c.music = K.music; if (!t.sfx) c.sfx = { ...c.sfx, set: K.sfx };
+  if (!c.who) c.ip = 'none'; // 没有内置小人，没选自己的就不画
   c.skin = K.id; return c;
 }
 

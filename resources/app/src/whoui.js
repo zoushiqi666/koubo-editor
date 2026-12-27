@@ -1,6 +1,5 @@
 // 自己的小人：挑一个、加一个、改一个。图片在这里处理好（去背景、裁圆），存成 webp 再交给服务端
 import { SLOTS, svg } from '/engine/gen/ip/pic.mjs';
-import { svg as CAT } from '/engine/gen/ip/catboy.mjs';
 
 const MAX = 1600, HINT = { main: '必须有，全身或半身都行', talk: '只有嘴张开，别的和主图一样', point: '讲到画面时', surprise: '讲到意外的事', think: '提出问题时', happy: '讲完、打招呼' };
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
@@ -27,8 +26,8 @@ export function dropFlat(cv) {
 const thumb = (w) => { const m = w.poses.main; return `<img alt="" src="${w.url + m.f}"${w.shape === 'round' ? ' class="rd"' : ''}>`; };
 /** “画面”页里的那一排 */
 export function whoPick(cfg, list, { I, esc, q }) {
-  const on = cfg.ip === 'none' ? 'none' : list.some((w) => w.id === cfg.who) ? cfg.who : 'cat', me = list.find((w) => w.id === on), b = (k, pic, n, tip) => `<button data-who="${k}" class="${on === k ? 'on' : ''}"${tip ? ` data-tip="${tip}"` : ''}><span>${pic}</span><b>${n}</b></button>`;
-  return `<div class="h">角落小人${q('who')}</div><div class="whos">${b('none', I('x', 20), '不要')}${b('cat', `<svg viewBox="0 0 400 460">${CAT({ main: '#3B6CF6', main2: '#6E95FF', deep: '#1E3FA8', ink: '#1B2440', paper: '#F4F7FF' })}</svg>`, '帽帽')}${list.map((w) => b(w.id, thumb(w), esc(w.name), w.gone ? '小人库里已经删了，这个工程留着一份' : '')).join('')}<button data-who="+" data-tip="传一张自己的图片"><span>${I('plus', 20)}</span><b>加自己的</b></button></div>${me && !me.gone ? '<div class="acts"><button data-who="edit">改这个小人、加表情</button></div>' : ''}`;
+  const on = cfg.ip !== 'none' && list.some((w) => w.id === cfg.who) ? cfg.who : 'none', me = list.find((w) => w.id === on), b = (k, pic, n, tip) => `<button data-who="${k}" class="${on === k ? 'on' : ''}"${tip ? ` data-tip="${tip}"` : ''}><span>${pic}</span><b>${n}</b></button>`;
+  return `<div class="h">角落小人${q('who')}</div><div class="whos">${b('none', I('x', 20), '不要')}${list.map((w) => b(w.id, thumb(w), esc(w.name), w.gone ? '小人库里已经删了，这个工程留着一份' : '')).join('')}<button data-who="+" data-tip="传一张自己的图片"><span>${I('plus', 20)}</span><b>加自己的</b></button></div>${me && !me.gone ? '<div class="acts"><button data-who="edit">改这个小人、加表情</button></div>' : ''}`;
 }
 
 /** 打开编辑窗口。w 不写就是新加；存好、删掉后调 done(小人 | null) */

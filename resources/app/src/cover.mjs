@@ -2,7 +2,6 @@
 // p.cover = { base:'shot'|'person', shot:'帧.jpg', t, cut:{f,w,h}, pose, items:[{id,text?,auto?,n?}…从下到上]（n：自己加的第几行字，决定一开始放在哪）, skin?（不写就跟成片样式走）, tw:{ 版式:{ c:{配色}, s:{元素:{c,sc,sw}}, p:{'shot-h':{元素:{dx,dy,k}}} } } }
 // 编辑界面和导出用的是同一份 HTML，所以看到什么就导出什么
 import { short, textOf } from './core.mjs';
-import { svg as CAT } from '../engine/gen/ip/catboy.mjs';
 import { still } from '../engine/gen/ip/pic.mjs';
 
 export const SIZE = { h: [1920, 1080], v: [1080, 1920] };
@@ -64,24 +63,12 @@ export function defaultCover(p, { skin, colors, frame } = {}) {
 export function coverView(p, { total, frame, who } = {}) { // who：这个工程用的是自己的图片小人
   total ??= +/共 (\d+) 集/.exec(p.series?.auto?.kicker || '')?.[1] || 0; const c = p.cover || defaultCover(p, { frame }), follow = !c.skin || c.skin === (p.cfg.skin || 'blue'), skin = LAYS[c.skin || p.cfg.skin] ? c.skin || p.cfg.skin : 'blue', tw = c.tw?.[skin] || {};
   const T = c.items.find((x) => x.id === 'title')?.text || '', hl = (p.cfg.highlight || []).filter((w) => w.length > 1 && T.includes(w)).sort((a, b) => b.length - a.length)[0] || '';
-  const n = p.series?.n, items = c.items.map((x) => (x.auto ? { ...x, text: `第 ${n || 1} 集`, sm: total > 1 ? `共 ${total} 集` : '' } : x));
-  return { ...c, who, base: c.base === 'person' && c.cut ? 'person' : 'shot', skin, items, hl, C: { ...LAYS[skin].colors, ...(follow ? p.cfg.theme : {}), ...tw.c } };
+  const n = p.series?.n, person = c.base === 'person' && c.cut, items = c.items.filter((x) => x.id !== 'man' || who || person).map((x) => (x.auto ? { ...x, text: `第 ${n || 1} 集`, sm: total > 1 ? `共 ${total} 集` : '' } : x));
+  return { ...c, who, base: person ? 'person' : 'shot', skin, items, hl, C: { ...LAYS[skin].colors, ...(follow ? p.cfg.theme : {}), ...tw.c } };
 }
 
-// ---------------- 小人：把 rig.js 里的动作摆成一张静态图 ----------------
+// ---------------- 小人能摆的姿势 ----------------
 export const POSES = { point: '指向标题', wave: '打招呼', happy: '开心', surprise: '惊讶', think: '思考', sign: '举牌', nod: '站着' };
-const POSE = { point: [112, -8, -5, -6, 0, 0, 1], surprise: [52, -52, 0, 0, 0, -8, 1.3], think: [6, -150, 6, 4, -6, -5, 1], happy: [140, -140, -3, 0, 0, -3, 1], nod: [6, -6, 0, -2, 0, 0, 1], sign: [8, -162, -4, 3, 0, -2, 1], wave: [8, -150, -4, 0, 0, -3, 1] };
-function cat(C, pose, sign, flip) {
-  const [l, r, h, look, ly, brow, eye] = POSE[pose] || POSE.point, joy = pose === 'happy', mouth = joy ? 'grin' : pose === 'surprise' ? 'talk' : 'smile';
-  const on = (s, id, a) => s.replace(new RegExp(`(<\\w+ id="${id}")((?: transform="[^"]*")?)([^>]*?)( opacity="[^"]*")?(/?>)`), (_, x, t, m, o, e) => x + a + m + (a.includes('opacity') ? '' : o || '') + e);
-  let s = CAT(C); s = on(s, 'ip-armL', ` transform="rotate(${l} 128 324)"`); s = on(s, 'ip-armR', ` transform="rotate(${r} 272 324)"`); s = on(s, 'ip-head', ` transform="rotate(${h} 200 300)"`);
-  for (const [id, x] of [['ip-eyeL', 160], ['ip-eyeR', 240]]) s = on(s, id, ` transform="translate(${x + look} ${256 + ly}) scale(${eye})"`);
-  for (const id of ['ip-browL', 'ip-browR']) s = on(s, id, ` transform="translate(0 ${brow})"`);
-  s = s.replace(/<(\w+) class="(open|shut|joy|smile|talk|grin)"([^>]*?)(?: opacity="[01]")?(\/?)>/g, (_, t, k, m, e) => `<${t} class="${k}"${m} opacity="${+(k === 'open' ? !joy : k === 'joy' ? joy : k === mouth)}"${e}>`);
-  for (const [id, v] of [['ip-finger', pose === 'point'], ['ip-sign', pose === 'sign'], ['ip-q', pose === 'think'], ['ip-ex', pose === 'surprise'], ['ip-spk', joy || pose === 'wave']]) s = on(s, id, ` opacity="${+v}"`);
-  if (flip) s = `<g transform="translate(400 0) scale(-1 1)">${on(on(on(s, 'ip-signt', ' transform="translate(650 0) scale(-1 1)"'), 'ip-q', ` transform="translate(124 0) scale(-1 1)" opacity="${+(pose === 'think')}"`), 'ip-ex', ` transform="translate(104 0) scale(-1 1)" opacity="${+(pose === 'surprise')}"`)}</g>`; // 朝右站，字不能反
-  return `<svg viewBox="0 0 400 460" overflow="visible">${s.replace('font-size="38"', 'font-size="36"').replace('第1章', sign || '看这里')}</svg>`;
-}
 
 // ---------------- 版式要用的零件 ----------------
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -305,7 +292,7 @@ export function coverParts(V, ratio, { asset, whoUrl = asset }) {
   for (const it of V.items) {
     const b = out[it.id]; if (!b) continue; const r = b.r ? `transform:rotate(${b.r}deg);` : '';
     if (it.id === 'shot') { o += at('shot', b, `<div class="fr" style="${r}">${src ? `<img src="${src}">` : ''}</div>`, 'shot') + mid; mid = ''; }
-    else if (it.id === 'man') { const sign = V.items.find((x) => x.id === 'badge' && x.auto)?.text.replaceAll(' ', ''), w = (b.sw / 100) * b.h, id = `mo-${V.skin}`; o += at('man', b, `${w ? `<svg width="0" height="0" style="position:absolute"><filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${f(w / 1.88)}"/><feComponentTransfer result="a"><feFuncA type="linear" slope="26" intercept="-.4"/></feComponentTransfer><feFlood flood-color="${b.sc}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>` : ''}<div class="cutm"><div style="${w ? `filter:url(#${id})` : ''}">${V.base === 'person' ? `<img src="${asset(V.cut.f)}">` : V.who ? still(V.C, V.who, V.pose, sign || '看这里', whoUrl) : cat(V.C, V.pose, sign, b.flip)}</div></div>`, 'man'); }
+    else if (it.id === 'man') { const sign = V.items.find((x) => x.id === 'badge' && x.auto)?.text.replaceAll(' ', ''), w = (b.sw / 100) * b.h, id = `mo-${V.skin}`; o += at('man', b, `${w ? `<svg width="0" height="0" style="position:absolute"><filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${f(w / 1.88)}"/><feComponentTransfer result="a"><feFuncA type="linear" slope="26" intercept="-.4"/></feComponentTransfer><feFlood flood-color="${b.sc}"/><feComposite in2="a" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>` : ''}<div class="cutm"><div style="${w ? `filter:url(#${id})` : ''}">${V.base === 'person' ? `<img src="${asset(V.cut.f)}">` : still(V.C, V.who, V.pose, sign || '看这里', whoUrl)}</div></div>`, 'man'); }
     else o += at(it.id, b, `<div class="in" style="${r}color:${b.c};${b.sw ? `-webkit-text-stroke:${f(b.sw * 2) / 100}em ${b.sc};paint-order:stroke fill;` : ''}">${(L.wrap?.[it.id] || ((s) => s))(textHtml(it, b, V))}</div>`, L[it.id] ? it.id : 'xt');
   }
   const fam = L.title.font;

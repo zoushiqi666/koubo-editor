@@ -9,7 +9,7 @@ export function whoApi({ DATA, dirOf, rj, wj, load, projects, settings, setting,
   const uid = () => randomBytes(5).toString('hex');
   /** 工程里的那份跟上库里的 */
   const sync = (pid, id) => { const a = lib(id), b = mine(pid, id), m = meta(a); if (m && meta(b)?.rev !== m.rev) { fs.rmSync(b, { recursive: true, force: true }); fs.cpSync(a, b, { recursive: true }); } };
-  /** 这个工程用的小人：{ …who.json, dir }；没选、或哪里都找不到，返回 null（画默认的）。合集里后做的集，库里删了就从别的集拿 */
+  /** 这个工程用的小人：{ …who.json, dir }；没选、或哪里都找不到，返回 null（不画小人）。合集里后做的集，库里删了就从别的集拿 */
   function find(pid, id) { if (!ok(id)) return null; sync(pid, id); const d = mine(pid, id); if (!meta(d)) { const o = projects().map((x) => mine(x, id)).find(meta); if (o) fs.cpSync(o, d, { recursive: true }); } const m = meta(d); return m && { ...m, dir: d }; }
   const all = () => (fs.existsSync(LIB) ? fs.readdirSync(LIB).filter(ok).map((id) => meta(lib(id))).filter(Boolean).sort((a, b) => a.time - b.time) : []);
   const bytes = (data) => { const m = /^data:image\/(webp|png|jpeg);base64,(.+)$/s.exec(data || ''); if (!m) throw new Error('这张图片打不开'); return [m[1], Buffer.from(m[2], 'base64')]; };

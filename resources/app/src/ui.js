@@ -466,7 +466,7 @@ let WHOS = [], WDEF = '';
 const loadWhos = async () => { const r = await api('whos', { id: ID, who: P.cfg.who }); WHOS = r.list; WDEF = r.def; };
 async function useWho(k) {
   if (k === '+' || k === 'edit') { const w = k === 'edit' ? WHOS.find((x) => x.id === P.cfg.who) : null; stop(); await settle(); return editWho(ctx(), w, WDEF, async (r) => { if (r && !w) { touch('ip'); P.cfg.ip = 'catboy'; P.cfg.who = r.id; } await loadWhos(); if (JSON.stringify(P) === snap) after(true); else commit(); }); } // 改的是正在用的：工程没变，画面要重画
-  touch('ip'); P.cfg.ip = k === 'none' ? 'none' : 'catboy'; if (k === 'cat') delete P.cfg.who; else if (k !== 'none') P.cfg.who = k; commit();
+  touch('ip'); P.cfg.ip = k === 'none' ? 'none' : 'catboy'; if (k !== 'none') P.cfg.who = k; commit();
 }
 // 放大镜头的面板
 const LAYS = { right: ['字卡在右', '录屏在左，章节和字卡在右边一直显示'], left: ['字卡在左', '章节和字卡在左边，录屏在右'], full: ['整屏录屏', '录屏铺满整个画面，字卡说到时浮出来几秒'], auto: ['自动切换', '讲概念时字卡在旁边，演示操作时录屏铺满'] };

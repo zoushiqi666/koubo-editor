@@ -52,7 +52,7 @@ const dirOf = (id) => { if (!id || /[\\/]|^\.\.?$/.test(id)) throw new Error('�
 /** 导出用的副本：导出时照样能改这个工程，互不影响 */
 function shadow(id, k = 'out') { const s = id + ':' + k; skeleton(s); fs.copyFileSync(W(id, 'sil.json'), W(s, 'sil.json')); return s; }
 const W = (id, ...a) => path.join(dirOf(id), 'work', ...a);
-const load = (id) => { const p = SR.pull(id, rj(path.join(dirOf(id), 'project.json'))); if (p?.plan) p.plan.wides ||= []; return p; }; // 合集里的工程顺手跟上共用的设置
+const load = (id) => { const p = SR.pull(id, rj(path.join(dirOf(id), 'project.json'))); if (p?.plan) p.plan.wides ||= []; if (p?.cfg && !p.cfg.who) p.cfg.ip = 'none'; return p; }; // 合集里的工程顺手跟上共用的设置
 const save = (id, p) => wj(path.join(dirOf(id), 'project.json'), p);
 const silOf = (id) => rj(W(id, 'sil.json'), []);
 

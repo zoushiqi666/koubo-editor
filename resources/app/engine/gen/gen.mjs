@@ -12,7 +12,7 @@ import { stageOf, modeAt, floats, capFs } from '../../src/core.mjs';
 
 const DIR = path.resolve(process.argv[2] || '.');
 const rd = (p, d) => { const f = path.join(DIR, p); if (!fs.existsSync(f)) { if (d !== undefined) return d; console.error('缺少 ' + f); process.exit(1); } return JSON.parse(fs.readFileSync(f, 'utf8')); };
-const cfg = rd('config.json');
+const cfg = rd('config.json'); if (!cfg.who) cfg.ip = 'none'; // 没有内置小人，没选自己的就不画
 const caps = rd('work/captions.json');
 const MAIN = rd('work/segments.json').duration;
 const lay = rd('work/layout.json');
@@ -271,7 +271,7 @@ ${ps.map((p) => `    <div class="pp${fs1(p.t + 1)}" id="pp-${p.n}"><div class="d
 }
 
 async function ipHtml() {
-  const W = cfg.who, mod = await import(new URL('./ip/' + (W ? 'pic' : cfg.ip || 'catboy') + '.mjs', import.meta.url).href); // cfg.who：用自己的图片
+  const W = cfg.who, mod = await import(new URL('./ip/pic.mjs', import.meta.url).href); // cfg.who：用自己的图片
   const speech = caps.map((c) => [r3(INTRO + c.start), r3(INTRO + c.end)]);
   const hookSpeech = hook.map((c) => [r3(HOOK_LEAD + c.start - hookSrc), r3(HOOK_LEAD + c.end - hookSrc)]);
   const A = [];
@@ -282,7 +282,7 @@ async function ipHtml() {
   A.sort((a, b) => a[0] - b[0]);
   const B = bubbles.map((b, n) => ({ n, s: b.text, t: r3(Td(b) + 0.25) }));
   B.push({ n: B.length, s: (cfg.outro && cfg.outro.bye) || '下节课见！', t: r3(INTRO + MAIN + 1.2) });
-  const tpl = fs.readFileSync(new URL(W ? './ip/rig-pic.js' : './ip/rig.js', import.meta.url), 'utf8');
+  const tpl = fs.readFileSync(new URL('./ip/rig-pic.js', import.meta.url), 'utf8');
   return `<template>
   <style>
     ${FONT}
